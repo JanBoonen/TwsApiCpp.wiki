@@ -14,7 +14,7 @@ In version 9.61 in 2009, the posix socket implementation was offered by IB.
 Normally, the need for a library such as TwsApiC++ would end. But in fact and sadly enough, and I think on request of some C++ client programmers, **IB exposed the posix socket api in their new IB TWS api**. The result was a more complex api and one that was not backward compatible with the non posix api!
 
 I was astonished. As an application programmer, I couldn't care less how the IB C++ api implementation would communicate with the TWS! Using sockets is an implementation choice of IB, not part of the interface. I also would expect the api promises the programmer a robust connection with TWS, one the programmer could rely on that everything was send and received. But no, **the programmers using the IB posix api must
-* **use **low level macro's** such as FD_ZERO and FD_SET
+* use **low level macro's** such as FD_ZERO and FD_SET
 * use the **socket select() operating system call** most C++ programmers,  even seasoned ones, will never ever use
 * became **responsable to handle the situation when not every data was send** immediately to the TWS after an eClient method call! Yes really, the programmer must check for it when using the posix api, otherwise the request will not be send until the next call to eClient!
 Not very reliable.
@@ -23,14 +23,14 @@ I couldn't believe what I saw in the example posix C++ program in the TestPosixS
 
 The goal of the TwsApiC++ library now is: back to basics and offering a robust and solid library for the TWS C++ API programmers:
 
-**Robust**:
+####Robust:
 * implementation is hidden from the user, but the user has everything to make full use of the IB api
 * un trapped exceptions thrown from the users code during the eWrapper method executions are trapped and reported to the user. This protects the internal IB code from becoming unstable or getting the code into an endless loop because the data would be offered again.
 * simultaneous calls to eClient is save due to the wrapping of each eClient method in a critical section. This protects internal EClientSocketBase::m_outBuffer from corruption. This is especially worthy in the case when a trading system makes calls to eClient form within the eWrapper running in a seperate thread.
 
 
 
-**Easy to use**:
+####Easy to use:
 * only knowledge of the basic classes is needed, not more: learning TwsApiC++ equals learning the non posix IB C++ api, and it is easier and less complex then the EPosixClientSocket api which is an extension of the normal functional IB api, forcing the programmer to know how to program sockets.
 * including file TwsApiL0.h is sufficient to have access to all classes needed, everything is available
 * possibility for a separate thread handling the incoming data and calling the eWrapper methods automatically
@@ -38,6 +38,6 @@ The goal of the TwsApiC++ library now is: back to basics and offering a robust a
 
 
 
-**Solid**:
+####Solid:
 * extra code to ensure all data is send to the TWS 
 * when connecting or disconnecting, EWrapperL0::connectionOpened() (an extra method) and EWrapperL0::connectionClosed() are guaranteed to be called, even if the connection is closed by the TWS instead of eClient::close()
