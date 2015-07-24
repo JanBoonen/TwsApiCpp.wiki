@@ -41,7 +41,7 @@ class YourEWrapper: public EWrapperL0 {
 
 
   ///Safer: uncatched exceptions are catched before they reach the IB library code.
-  ///       The Id is the tickerId, the orderId, or the reqId, or -1 when no id known
+  ///       The Id is tickerId, orderId, or reqId, or -1 when no id known
   virtual void OnCatch( const char* MethodName, const long Id ) {
     fprintf( stderr, "*** Catch in EWrapper::%s( Id=%ld, ...) \n", MethodName, Id );
   }
@@ -49,10 +49,10 @@ class YourEWrapper: public EWrapperL0 {
   ///Faster: Implement only the method for the task.
   /// => TwsApiC++  provides an empty implementation for each EWrapper method.
   virtual void historicalData( TickerId reqId, const IBString& date
-                             , double open, double high, double low, double close,int volume
-                             , int barCount, double WAP, int hasGaps ) {
+                             , double open, double high, double low, double close
+                             ,int volume, int barCount, double WAP, int hasGaps ) {
 
-    ///Easier: EWrapperL0 provides an extra method for checking the end of the data is reached for the request.
+    ///Easier: EWrapperL0 provides an extra method to check all data was retrieved
     if( IsEndOfHistoricalData(date) ) {
       m_Done = true;
       return;
@@ -67,11 +67,11 @@ class YourEWrapper: public EWrapperL0 {
 // main entry
 //========================================================================
 int main {
-    ///Easier: just allocate your wrapper and instantiate the EClientL0 with your wrapper.
+    ///Easier: just allocate your wrapper and instantiate the EClientL0 with it.
     YourEWrapper  YW( false );                      // false to not use the EReader
     EClientL0*    EC = EClientL0::New( &YW );
 
-    ///Easier: All structures defined by IB are immediately available. Here the Contract.
+    ///Easier: All structures defined by IB are immediately available.
     Contract          C;
     C.symbol          = "MSFT";
     C.secType         = *SecType::STK;              // "STK"
@@ -79,7 +79,8 @@ int main {
     C.exchange        = *Exchange::IB_SMART;        // "SMART"
     C.primaryExchange = *Exchange::AMEX;            // "AMEX"
 
-    ///Use of TwsApiDefs.h makes code self explanatory, i.e. UseRTH::OnlyRegularTradingData instead of true or 1.
+    ///Easier: Use of TwsApiDefs.h makes code self explanatory,
+    ///        i.e. UseRTH::OnlyRegularTradingData instead of true or 1.
     if( EC->eConnect( "", 7496, 100 ) ) {
       EC->reqHistoricalData
         ( 20
@@ -92,7 +93,7 @@ int main {
         , FormatDate::AsDate                        // 1
         ); 
 
-      ///Easier: Call checkMessages() in a loop. No need to wait between two calls, gives optimal response for less then 1% cpu consumption when idle (no incomming messages)
+      ///Easier: Call checkMessages() in a loop. No need to wait between two calls.
       while( YW.notDone() ) {
         EC->checkMessages();
       }
