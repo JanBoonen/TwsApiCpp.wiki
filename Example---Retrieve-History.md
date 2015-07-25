@@ -13,7 +13,10 @@
 #include "TwsApiDefs.h"
 using namespace TwsApi; // for TwsApiDefs.h
 
-///Faster: Derive from EWrapperl0 and implement only the methods you need.
+///Advantages of deriving from EWrapperL0
+/// Faster: implement only the methods you need.
+/// Safe: receive notification of methods called you didn't implement
+/// Robust: exceptions thrown by your code are catched safely and notified to you
 class YourEWrapper: public EWrapperL0 {
 
   public:
@@ -34,9 +37,8 @@ class YourEWrapper: public EWrapperL0 {
 
   virtual void error( const int id, const int errorCode, const IBString errorString ) {
     fprintf( stderr, "Error for id=%d: %d = %s\n"
-	       , id, errorCode, (const char*)errorString );
-    m_ErrorForRequest = (id > 0);
-    // id == -1 are 'system' messages, not for user requests
+	   , id, errorCode, (const char*)errorString );
+    m_ErrorForRequest = (id > 0);    // id == -1 are 'system' messages, not for user requests
   }
 
 
@@ -68,16 +70,17 @@ class YourEWrapper: public EWrapperL0 {
 //========================================================================
 int main {
     ///Easier: just allocate your wrapper and instantiate the EClientL0 with it.
-    YourEWrapper  YW( false );                      // false to not use the EReader
+    YourEWrapper  YW( false );                      // false: not using the EReader
     EClientL0*    EC = EClientL0::New( &YW );
 
     ///Easier: All structures defined by IB are immediately available.
+    ///Faster: Use of TwsApiDefs.h codes check typos at compile time
     Contract          C;
     C.symbol          = "MSFT";
-    C.secType         = *SecType::STK;              // "STK"
+    C.secType         = *SecType::STK;              // instead of "STK"
     C.currency        = "USD";
-    C.exchange        = *Exchange::IB_SMART;        // "SMART"
-    C.primaryExchange = *Exchange::AMEX;            // "AMEX"
+    C.exchange        = *Exchange::IB_SMART;        // instead of "SMART"
+    C.primaryExchange = *Exchange::AMEX;            // instead of "AMEX"
 
     ///Easier: Use of TwsApiDefs.h makes code self explanatory,
     ///        i.e. UseRTH::OnlyRegularTradingData instead of true or 1.
@@ -86,11 +89,11 @@ int main {
         ( 20
         , C
         , EndDateTime(2013,02,20)                   // 20130220 00:00:00
-        , DurationStr(1, *DurationHorizon::Months)  // "1 M"
-        , *BarSizeSetting::_1_day                   // "1 day"
-        , *WhatToShow::TRADES                       // "TRADES"
-        , UseRTH::OnlyRegularTradingData            // 1
-        , FormatDate::AsDate                        // 1
+        , DurationStr(1, *DurationHorizon::Months)  // instead of "1 M"
+        , *BarSizeSetting::_1_day                   // instead of "1 day"
+        , *WhatToShow::TRADES                       // instead of "TRADES"
+        , UseRTH::OnlyRegularTradingData            // instead of 1
+        , FormatDate::AsDate                        // instead of 1
         ); 
 
       ///Easier: Call checkMessages() in a loop. No need to wait between two calls.
