@@ -1,4 +1,4 @@
-The following is a basic framework that demonstrates the use of the EReader
+The following is a basic framework when using the EReader
 
 ```C++
 #include "TwsApiL0.h"
