@@ -5,6 +5,8 @@ The following is a basic framework when using the EReader
 
 class YourEWrapper: public EWrapperL0 {
   public:
+
+  ...
 }
 
 int main {
@@ -14,7 +16,7 @@ int main {
     if( EC->eConnect( "", 7496, 100 ) ) {
       
       while( NOT DONE ) {
-
+        ...
       }      
 
     }
@@ -32,6 +34,8 @@ The following is a basic framework when not using the EReader
 class YourEWrapper: public EWrapperL0 {
   public:
   YourEWrapper( void ): EWrapperL0( false ) {}
+
+  ...
 }
 
 int main {
@@ -42,7 +46,7 @@ int main {
 
       while( NOT DONE ) {
         EC->checkMessages();
-
+        ...
       }      
 
     }
