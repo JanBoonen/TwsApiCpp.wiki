@@ -1,7 +1,7 @@
 # Wiki pages of TwsApiC++ 
 
-
-Read about the [history](https://github.com/JanBoonen/TwsApiCpp/wiki/History) of TwsApiC++ and why it it still usefull.
+## History
+TwsApiC++ started in 2007 Read about the [history](https://github.com/JanBoonen/TwsApiCpp/wiki/History) of TwsApiC++ since 2007
 
 ### Examples programs
 ####[With or without the 'EReader'](https://github.com/JanBoonen/TwsApiCpp/wiki/Example:-With-or-without-the-'EReader')
