@@ -113,25 +113,19 @@ Below are some of the tweaks to make a Visual Studio project when creating a fre
 Assuming you have copied the TwsApiC++ to C:\Jts\TwsApiCpp (adjust to your installation accordingly) and have compiled the TwsApiC++ library `TwsApi.lib` and saved it to C:\Jts\TwsApiCpp\TwsApiC++\Api
 
 
-* For the Project property: `Project -> Properties -> C/C++ -> General -> Additional Include Directories`
-
-Add the following folders for Shared and the API so that Visual Studio can find the header files:
+* For the Project property: `Project -> Properties -> C/C++ -> General -> Additional Include Directories` Add the following folders for Shared and the API so that Visual Studio can find the header files:
 
 ```
     C:\Jts\TwsApiCpp\source\PosixClient\Shared
     C:\Jts\TwsApiCpp\TwsApiC++\Api
 ```
 
-* For the Project property: `Project -> Properties -> Linker -> General -> Additional Library Directories`
-
-Add the following folder:
+* For the Project property: `Project -> Properties -> Linker -> General -> Additional Library Directories` Add the following folder:
 
 `     C:\Jts\TwsApiCpp\TwsApiC++\Api `
 
 
-* For the Project property: `Project -> Properties -> Linker -> Input -> Additional Dependencies`
-
-Add the following files:
+* For the Project property: `Project -> Properties -> Linker -> Input -> Additional Dependencies` Add the following files:
 
 ```
     TwsApi.lib  (for Release)
@@ -150,6 +144,6 @@ For Debug: Set to `Multi-Threaded Debug /MTd` to match the other libraries.
 
 * If you are building for Release, use the `Multi-Threaded /MT` switch and add the `TwsApi.lib` file.
 
-* In Visual Studio 2013, you may also receive some warnings about the use of the "unsafe" functions like `sprintf` and `localtime`. The suggested replacements are `sprintf_s` and `localtime_s`.    The `sprintf_s` call is a direct repalcement for `sprintf` but `localtime_s` uses some different structures.
+* In Visual Studio 2013, you may also receive some warnings about the use of the "unsafe" functions like `sprintf` and `localtime`. The suggested replacements are `sprintf_s` and `localtime_s`.    The `sprintf_s` call is a direct replacement for `sprintf` but `localtime_s` uses some different structures.
 
 To get around these warnings (which may keep your program from compiling), add a `#define _CRT_SECURE_NO_WARNINGS` at the top of your program.
