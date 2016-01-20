@@ -117,9 +117,8 @@ For the Project property:
 
 Add the following folders for Shared and the API so that Visual Studio can find the header files:
 
-`    C:\Jts\TwsApiCpp\source\PosixClient\Shared`
-
-    `C:\Jts\TwsApiCpp\TwsApiC++\Api`
+`    C:\Jts\TwsApiCpp\source\PosixClient\Shared
+     C:\Jts\TwsApiCpp\TwsApiC++\Api`
 
 For the Project property:
 `Project -> Properties -> Linker -> General -> Additional Library Directories`
@@ -134,11 +133,9 @@ For the Project property:
 
 Add the following files:
 
-`    TwsApi.lib  (for Release)`
-
-    `TwsApiD.lib  (for Debug)`
-
-    `ws2_32.lib `
+`    TwsApi.lib  (for Release)
+     TwsApiD.lib  (for Debug)
+     ws2_32.lib `
 
 
 For the Project property:
