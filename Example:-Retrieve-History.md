@@ -108,33 +108,45 @@ int main(void) {
 }
 ```
 
-Some tips if you are implementing this with Visual Studio 2012 or 2013:
+### Some tips if you are implementing this example with Visual Studio 2012 or 2013
 Below are some of the tweaks to make a Visual Studio project when creating a fresh TwsApiC++ project.
 Assuming you have copied the TwsApiC++ to C:\Jts\TwsApiCpp (adjust to your installation accordingly)
 
 For the Project property:
-Project -> Properties -> C/C++ -> General -> Additional Include Directories
+`Project -> Properties -> C/C++ -> General -> Additional Include Directories`
+
 Add the following folders for Shared and the API so that Visual Studio can find the header files:
-    C:\Jts\TwsApiCpp\source\PosixClient\Shared
-    C:\Jts\TwsApiCpp\TwsApiC++\Api
+
+`    C:\Jts\TwsApiCpp\source\PosixClient\Shared`
+    `C:\Jts\TwsApiCpp\TwsApiC++\Api`
 
 For the Project property:
-Project -> Properties -> Linker -> General -> Additional Library Directories
+`Project -> Properties -> Linker -> General -> Additional Library Directories`
+
 Add the following folder:
-     C:\Jts\TwsApiCpp\TwsApiC++\Api 
+
+`     C:\Jts\TwsApiCpp\TwsApiC++\Api `
+
 
 For the Project property:
-   Project -> Properties -> Linker -> Input -> Additional Dependencies
+
+`   Project -> Properties -> Linker -> Input -> Additional Dependencies`
+
 Add the following files:
-    TwsApi.lib  (for Release)
-    TwsApiD.lib  (for Debug)
-    ws2_32.lib 
+
+`    TwsApi.lib  (for Release)`
+    `TwsApiD.lib  (for Debug)`
+    `ws2_32.lib `
 
 
 For the Project property:
-Project->Properties->C/C++ -> Code Generation -> Runtime Library   
+
+`Project -> Properties -> C/C++ -> Code Generation -> Runtime Library   `
+
 For Release: Set to Multi-Threaded /MT to match the other libraries.
+
 For Debug: Set to Multi-Threaded Debug /MTd to match the other libraries.
 
 If you are building for Debug, use the Multi-Threaded Debug /MTd switch and add the TwsApiD.lib file.
+
 If you are building for Release, use the Multi-Threaded /MT switch and add the  the TwsApi.lib file.
