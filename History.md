@@ -15,13 +15,14 @@ In version 9.61 in 2009, the posix socket implementation was offered by IB.
 
 Normally, the need for a library such as TwsApiC++ would end. But in fact and sadly enough, and I think on request of some C++ client programmers, **IB exposed the posix socket api in their new IB TWS api**. The result was a more complex api and one that was not backward compatible with the non posix api!
 
-I was astonished. As an application programmer, I couldn't care less how the IB C++ api implementation would communicate with the TWS! Using sockets is an implementation choice of IB, not part of the interface. I also would expect the api offers the programmer a robust connection with TWS, one the programmer could rely on that everything was send and received. But no, **the programmers using the IB posix api must
+I was astonished. Being an application programmer, I couldn't care less how the IB C++ api implementation communicates with the TWS! Using sockets is an implementation choice of IB, it's not part of the interface. On top of that, I also would expect the api offers the programmer a robust connection with TWS, one the programmer could rely on that everything was send and received. But no, **the programmers using the IB posix api must**
 * use **low level macro's** such as FD_ZERO and FD_SET
 * use the **socket select() operating system call** most C++ programmers,  even seasoned ones, will never ever use
 * became **responsable to handle the situation when not every data was send** immediately to the TWS after an eClient method call! Yes really, the programmer must check for it when using the posix api, otherwise the request will not be send until the next call to eClient!
 Not very reliable.
 
-I couldn't believe what I saw in the example posix C++ program in the TestPosixSocketClient directory. **Conclusion: with the posix implementation, using the IB TWS C++ api became even harder!**
+I couldn't believe what I saw in the example posix C++ program in the TestPosixSocketClient directory.
+**Conclusion: with the posix implementation, using the IB TWS C++ api became even harder!**
 
 The goal of the TwsApiC++ library now is: back to basics and offering a robust and solid library for the TWS C++ API programmers:
 
