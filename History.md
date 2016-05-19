@@ -22,6 +22,7 @@ I was astonished. Being an application programmer, I couldn't care less how the 
 Not very reliable.
 
 I couldn't believe what I saw in the example posix C++ program in the TestPosixSocketClient directory.
+
 **Conclusion: with the posix implementation, using the IB TWS C++ api became even harder!**
 
 The goal of the TwsApiC++ library now is: back to basics and offering a robust and solid library for the TWS C++ API programmers:
