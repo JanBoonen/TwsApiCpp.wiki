@@ -88,20 +88,19 @@ Normally, such file should be maintained by the IB programmers, as they should h
 
 The current version is not perfect, but definitely a good start. So may I repeat here: keeping this file [TwsApiDefs.h](https://github.com/JanBoonen/TwsApiCpp/blob/master/TwsApiC++/Api/TwsApiDefs.h?ts=4) up to date should be seen as a collaborate effort - any help is welcome.
 
-### the four most used macro's to define the identifiers
-
+### Example
 Again, a simple example exposes their use and purpose
 
 ```C++
-ENUMValues( Player )           // class Player
-                                          // Identifier, Numeric value (enum), String representation
+// Class Player
+ENUMValues( Player )                      // Identifier, Numeric value (enum), String representation
   ENUM_N( First                     )     // First     ,  0                  , "First"
   ENUM_N( Second                    )     // Second    ,  1                  , "Second"
   ENUM_V( Third    , 30             )     // Third     , 30                  , "Third"
   ENUM_S( Fourth   , "!Surprice!"   )     // Fourth    , 31                  , "!Surprice!"
-  ENUM_S( Fifth    , "#5"          )      // Fifth     , 32                  , "#5"
-  ENUM_VS(Sixth    , 60 , "LastOne" )     // Sixth     , 60                  , "LastOne"
-ENUMFunctions( Player )
+  ENUM_S( Fifth    , "#5"           )     // Fifth     , 32                  , "#5"
+  ENUMVS(Sixth     , 60 , "LastOne" )     // Sixth     , 60                  , "LastOne"
+ENUMFunctions( Player )                   // End the definition with same name Player!
 
 
 // prints "First", "Second", "Third", "!Surprice!", "#5", "LastOne",
