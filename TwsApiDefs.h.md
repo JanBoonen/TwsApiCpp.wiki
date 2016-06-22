@@ -99,7 +99,7 @@ ENUMValues( Player )                      // Identifier, Numeric value (enum), S
   ENUM_V( Third    , 30             )     // Third     , 30                  , "Third"
   ENUM_S( Fourth   , "!Surprice!"   )     // Fourth    , 31                  , "!Surprice!"
   ENUM_S( Fifth    , "#5"           )     // Fifth     , 32                  , "#5"
-  ENUMVS(Sixth     , 60 , "LastOne" )     // Sixth     , 60                  , "LastOne"
+  ENUMVS( Sixth    , 60 , "LastOne" )     // Sixth     , 60                  , "LastOne"
 ENUMFunctions( Player )                   // End the definition with same name Player!
 
 
